@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Manager - Simple</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Page -->
+        <div id="loginPage" class="page active">
+            <div class="login-container">
+                <div class="login-box">
+                    <h1>📚 Attendance Manager</h1>
+                    <p class="subtitle">Teacher Login</p>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" placeholder="Enter username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" placeholder="Enter password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                    <p class="hint">💡 Use any username/password for demo</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page">
+            <nav class="navbar">
+                <div class="nav-container">
+                    <h2>📚 Attendance Manager</h2>
+                    <div class="nav-items">
+                        <span id="teacherName" class="teacher-name"></span>
+                        <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container">
+                <!-- Menu -->
+                <div class="menu-section">
+                    <h3>Menu</h3>
+                    <div class="menu-grid">
+                        <button class="menu-btn" data-menu="addStudent">
+                            <span class="icon">➕</span>
+                            <span>Add Student</span>
+                        </button>
+                        <button class="menu-btn" data-menu="removeStudent">
+                            <span class="icon">➖</span>
+                            <span>Remove Student</span>
+                        </button>
+                        <button class="menu-btn" data-menu="markAttendance">
+                            <span class="icon">✓</span>
+                            <span>Mark Attendance</span>
+                        </button>
+                        <button class="menu-btn" data-menu="dailyReport">
+                            <span class="icon">📅</span>
+                            <span>Daily Report</span>
+                        </button>
+                        <button class="menu-btn" data-menu="monthlyReport">
+                            <span class="icon">📊</span>
+                            <span>Monthly Report</span>
+                        </button>
+                        <button class="menu-btn" data-menu="viewStudents">
+                            <span class="icon">👥</span>
+                            <span>View Students</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Content Section -->
+                <div class="content-section">
+                    <!-- Add Student -->
+                    <div id="addStudent" class="content-panel active">
+                        <h3>Add Student</h3>
+                        <form id="addStudentForm" class="form">
+                            <div class="form-group">
+                                <label for="studentName">Student Name</label>
+                                <input type="text" id="studentName" placeholder="Enter student name" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Student</button>
+                        </form>
+                        <div id="addStudentMessage" class="message"></div>
+                    </div>
+
+                    <!-- Remove Student -->
+                    <div id="removeStudent" class="content-panel">
+                        <h3>Remove Student</h3>
+                        <form id="removeStudentForm" class="form">
+                            <div class="form-group">
+                                <label for="removeStudentSelect">Select Student</label>
+                                <select id="removeStudentSelect" required>
+                                    <option value="">Choose a student...</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-danger">Remove Student</button>
+                        </form>
+                        <div id="removeStudentMessage" class="message"></div>
+                    </div>
+
+                    <!-- Mark Attendance -->
+                    <div id="markAttendance" class="content-panel">
+                        <h3>Mark Attendance</h3>
+                        <form id="markAttendanceForm" class="form">
+                            <div class="form-group">
+                                <label for="attendanceDate">Date (YYYY-MM-DD)</label>
+                                <input type="date" id="attendanceDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Select Present Students</label>
+                                <div id="studentCheckboxes" class="checkbox-group"></div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Mark Attendance</button>
+                        </form>
+                        <div id="markAttendanceMessage" class="message"></div>
+                    </div>
+
+                    <!-- Daily Report -->
+                    <div id="dailyReport" class="content-panel">
+                        <h3>Daily Report</h3>
+                        <form id="dailyReportForm" class="form">
+                            <div class="form-group">
+                                <label for="reportDate">Date (YYYY-MM-DD)</label>
+                                <input type="date" id="reportDate" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">View Report</button>
+                        </form>
+                        <div id="dailyReportContent" class="report-content"></div>
+                    </div>
+
+                    <!-- Monthly Report -->
+                    <div id="monthlyReport" class="content-panel">
+                        <h3>Monthly Report</h3>
+                        <form id="monthlyReportForm" class="form">
+                            <div class="form-group">
+                                <label for="reportMonth">Month (YYYY-MM)</label>
+                                <input type="month" id="reportMonth" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">View Report</button>
+                        </form>
+                        <div id="monthlyReportContent" class="report-content"></div>
+                    </div>
+
+                    <!-- View Students -->
+                    <div id="viewStudents" class="content-panel">
+                        <h3>Student Roster</h3>
+                        <div id="studentsList" class="students-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
